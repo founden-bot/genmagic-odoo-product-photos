@@ -26,6 +26,7 @@ class GenmagicPhotoWizard(models.TransientModel):
         selection='_selection_models', string="Image model", default=lambda self: self._default_model(),
     )
     setup_problem = fields.Char(compute='_compute_setup_problem')
+    has_product_image = fields.Boolean(compute='_compute_has_product_image')
 
     result_image = fields.Binary(string="New photo", attachment=False, readonly=True)
     cost_text = fields.Char(readonly=True)
@@ -87,7 +88,24 @@ class GenmagicPhotoWizard(models.TransientModel):
         for wizard in self:
             wizard.setup_problem = wizard._problem() if wizard.product_tmpl_id else ''
 
+    @api.depends('product_tmpl_id.image_1920')
+    def _compute_has_product_image(self):
+        for wizard in self:
+            wizard.has_product_image = bool(wizard.product_tmpl_id.with_context(bin_size=True).image_1920)
+
     # ------------------------------------------------------------------ actions
+
+    def action_download_product_image(self):
+        self.ensure_one()
+        product = self.product_tmpl_id
+        product.check_access('read')
+        if not self.has_product_image:
+            raise UserError(_("Add a main image to the product first."))
+        return {
+            'type': 'ir.actions.act_url',
+            'url': f'/web/image/product.template/{product.id}/image_1920?download=true',
+            'target': 'download',
+        }
 
     def _reopen(self):
         self.ensure_one()

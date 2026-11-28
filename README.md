@@ -3,6 +3,9 @@
 Free Odoo app (technical name `genmagic_product_photos`) for Odoo 18.0 and 19.0. A "GenMagic photos" button on the
 product form makes a new product photo from the product's main image in one of five styles. The merchant adds the
 photos they like to the product's extra media (`product.image`), or, only if they tick it, uses one as the main image.
+The same dialog lets them download the product's main photo and open a product-video draft in GenMagic Studio.
+The Studio link carries `merchant=odoo`. The merchant uploads the downloaded photo themselves and sees the price
+before generating. The link carries no product details, image or API key.
 
 The photos are paid per photo from the merchant's own prepaid GenMagic balance through their GenMagic API key. There
 is no Odoo billing and no activation key.
@@ -12,8 +15,8 @@ is no Odoo billing and no activation key.
 Each folder holds the module that is the root of that version's Git branch for the Odoo Apps store:
 
 ```
-18.0/genmagic_product_photos   version 18.0.1.0.0
-19.0/genmagic_product_photos   version 19.0.1.0.0
+18.0/genmagic_product_photos   version 18.0.1.1.0
+19.0/genmagic_product_photos   version 19.0.1.1.0
 ```
 
 The two trees are identical except for the manifest version. Keep it that way: change one, copy to the other, then
@@ -42,5 +45,5 @@ Differences from the Magento extension: the image request waits at most 100 seco
 * Odoo Apps store rules: `apps.odoo.com/apps/vendor-guidelines`. `static/description/index.html` has no external links
   except `mailto:`, no scripts.
 * Icon and banner were generated from `apps/app/public/brand/icon.svg`.
-* Not run in a real Odoo yet. Before publishing, install on a clean 18.0 and 19.0 database with `website_sale`, set the
-  key, make a photo, add it, and check the product's Extra Media.
+* The publisher repository runs install and product-flow checks on Odoo 18 and 19 with `website_sale` and mocked
+  GenMagic generation.
