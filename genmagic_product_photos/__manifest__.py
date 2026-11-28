@@ -1,6 +1,6 @@
 {
     'name': 'GenMagic AI Product Photos',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'category': 'Website/eCommerce',
     'summary': 'Make new product photos from the product image, in the style you choose, and add them to the product media.',
     'author': 'GenMagic',
